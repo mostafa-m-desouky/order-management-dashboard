@@ -1,0 +1,17 @@
+{
+  "name": "order-processing-hub-frontend",
+  "version": "1.0.0",
+  "description": "Dashboard UI for the Order Processing Hub",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.11"
+  },
+  "dependencies": {
+    "order-processing-hub": "file:.."
+  }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Processing Hub — Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📦</span>
+        <div>
+          <h1>Order Processing Hub</h1>
+          <p class="subtitle">Automation dashboard · live order operations</p>
+        </div>
+      </div>
+      <div class="header-status" id="api-status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking API…</span>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="card welcome-card">
+        <h2>Operations overview</h2>
+        <p>
+          Monitor the live order pipeline, update order statuses, and create test
+          orders directly from this dashboard.
+        </p>
+      </section>
+
+      <section class="stats-grid" id="stats-grid">
+        <article class="card stat-card">
+          <h3>Customers</h3>
+          <p class="stat-value" data-stat="customers">—</p>
+        </article>
+        <article class="card stat-card">
+          <h3>Products</h3>
+          <p class="stat-value" data-stat="products">—</p>
+        </article>
+        <article class="card stat-card">
+          <h3>Orders</h3>
+          <p class="stat-value" data-stat="orders">—</p>
+        </article>
+        <article class="card stat-card">
+          <h3>Pending</h3>
+          <p class="stat-value" data-stat="pending">—</p>
+        </article>
+        <article class="card stat-card">
+          <h3>SLA Violations</h3>
+          <p class="stat-value data-stats" data-stat="slaViolations">0</p>
+        </article>
+      </section>
+
+      <section class="card orders-card">
+        <div class="orders-toolbar">
+          <div>
+            <h2>Orders</h2>
+            <p class="section-copy">Track new orders and advance them through the workflow.</p>
+          </div>
+          <button class="btn btn-primary" id="open-order-modal" type="button">Create test order</button>
+        </div>
+        <div class="feedback" id="orders-feedback" aria-live="polite"></div>
+        <div class="table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Status</th>
+                <th>Total Price</th>
+                <th>Created At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr>
+                <td colspan="6" class="empty-state">Loading orders…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>System</h2>
+        <dl class="meta-list" id="system-meta">
+          <div>
+            <dt>API endpoint</dt>
+            <dd id="meta-api-url">—</dd>
+          </div>
+          <div>
+            <dt>Database</dt>
+            <dd id="meta-database">—</dd>
+          </div>
+          <div>
+            <dt>Last checked</dt>
+            <dd id="meta-timestamp">—</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Order Processing Automation Hub · Node.js + Express + SQLite</small>
+    </footer>
+  </div>
+
+  <div class="modal" id="order-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+      <div class="modal-header">
+        <h3 id="order-modal-title">Create a test order</h3>
+        <button class="modal-close" id="close-order-modal" type="button" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="create-order-form" class="order-form" method="POST">
+        <div class="form-grid">
+          <label class="field">
+            <span>Customer name</span>
+            <input name="customerName" type="text" placeholder="Example Customer" />
+          </label>
+          <label class="field">
+            <span>Customer email</span>
+            <input name="customerEmail" type="email" placeholder="customer@example.com" />
+          </label>
+          <label class="field">
+            <span>Product name</span>
+            <input name="productName" type="text" placeholder="Demo Product" />
+          </label>
+          <label class="field">
+            <span>Product SKU</span>
+            <input name="productSku" type="text" placeholder="DEMO-001" />
+          </label>
+          <label class="field">
+            <span>Quantity</span>
+            <input name="quantity" type="number" min="1" value="1" />
+          </label>
+          <label class="field field-full">
+            <span>Notes</span>
+            <textarea name="notes" rows="3" placeholder="Optional notes for the order"></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" id="cancel-order-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Create order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

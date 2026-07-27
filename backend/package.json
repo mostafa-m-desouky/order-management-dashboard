@@ -1,0 +1,21 @@
+{
+  "name": "order-processing-hub-backend",
+  "version": "1.0.0",
+  "description": "Express API and SQLite persistence for the Order Processing Hub",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon ./server.js",
+    "start": "node ./server.js"
+  },
+  "author": "Mostafa Magdy",
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3"
+  }
+}

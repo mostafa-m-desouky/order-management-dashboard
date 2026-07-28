@@ -87,8 +87,13 @@ router.post('/orders', (req, res) => {
         }
 
         const normalizedQuantity = Math.max(1, Number(quantity) || 1);
-        const productRow = db.prepare('SELECT price FROM products WHERE id = ?').get(resolvedProductId);
+        const productRow = db.prepare('SELECT price, stock_quantity FROM products WHERE id = ?').get(resolvedProductId);
         const unitPrice = Number(productRow?.price || 0);
+
+        if (productRow && Number(productRow.stock_quantity) < normalizedQuantity) {
+            return res.status(400).json({ error: 'Insufficient stock' });
+        }
+
         const totalAmount = unitPrice * normalizedQuantity;
 
         const now = new Date().toISOString();
@@ -113,6 +118,10 @@ router.post('/orders', (req, res) => {
             );
             const orderId = orderInfo.lastInsertRowid;
             orderItemInsert.run(orderId, resolvedProductId, normalizedQuantity, unitPrice, totalAmount);
+            db.prepare('UPDATE products SET stock_quantity = stock_quantity - ? WHERE id = ?').run(
+                normalizedQuantity,
+                resolvedProductId,
+            );
             statusHistoryInsert.run(orderId, DEFAULT_ORDER_STATUS, 'Created from dashboard');
             return orderId;
         });
